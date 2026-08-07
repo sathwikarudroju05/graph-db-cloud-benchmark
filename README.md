@@ -15,53 +15,45 @@ The goal is not to declare a winner but to provide a fair and reproducible compa
 
 ---
 
-# Databases Tested
+## Databases Tested
 
 | Database | Deployment |
-|---|---|
+|----------|------------|
 | CognoDB Cloud | Free Tier |
 | Neo4j | Cloud Instance |
 | Memgraph | Cloud Free Tier |
 | FalkorDB | Cloud Free Tier |
-
 ---
 
-# Dataset
+## Dataset
 
-Dataset:
+- **Dataset:** SNAP Wiki-Vote Network Dataset
+- **Source:** https://snap.stanford.edu/data/wiki-Vote.html
 
-SNAP Wiki-Vote Network Dataset
-
-Source:
-
-https://snap.stanford.edu/data/wiki-Vote.html
-
-
-Dataset size:
+### Dataset Size
 
 | Metric | Value |
-|-|-|
+|--------|------:|
 | Nodes | 7,115 |
 | Relationships | 103,689 |
 
+**Relationship Type**
 
-Relationship type:
-
-```
+```text
 VOTED
 ```
 
-Node label:
+**Node Label**
 
-```
+```text
 User
 ```
 
 ---
 
-# Benchmark Methodology
+## Benchmark Methodology
 
-All databases were tested with:
+All databases were benchmarked under identical conditions:
 
 - Same dataset
 - Same logical graph model
@@ -82,9 +74,9 @@ Metrics collected:
 
 ---
 
-# Workloads
+## Workloads
 
-## Read Queries
+### Read Queries
 
 1. Count nodes
 
@@ -103,7 +95,7 @@ Metrics collected:
 8. Aggregation
 
 
-## Mixed Workload
+### Mixed Workload
 
 Configuration:
 
@@ -115,9 +107,9 @@ Read/write workload
 
 ---
 
-# Results
+## Results
 
-## Data Loading
+### Data Loading
 
 | Database | Relationships | Time | Throughput |
 |-|-|-|-|
@@ -129,9 +121,9 @@ Read/write workload
 
 ---
 
-# Query Latency
+## Query Latency
 
-## Basic Queries
+### Basic Queries
 
 | Database | Count Users | Count Relationships | Point Lookup | Neighbor Query |
 |-|-|-|-|-|
@@ -143,9 +135,9 @@ Read/write workload
 
 ---
 
-# Full Benchmark Results
+## Full Benchmark Results
 
-## Neo4j
+### Neo4j
 
 p50 latency:
 
@@ -169,7 +161,7 @@ Throughput: 96.44 queries/sec
 
 ---
 
-## FalkorDB
+### FalkorDB
 
 p50 latency:
 
@@ -193,9 +185,9 @@ Throughput: 102.67 queries/sec
 
 ---
 
-# Resource Information
+## Resource Information
 
-## CognoDB
+### CognoDB
 
 ```
 Tier: Free c0
@@ -209,9 +201,9 @@ CPU usage: Not Observable
 Storage usage: Not Observable
 ```
 
-## Memgraph
+### Memgraph
 
-```
+```text
 Tier: Free Cloud
 
 vCPU: 0.5
@@ -225,59 +217,51 @@ Storage usage: Not Observable
 
 ---
 
-# Analysis
 
-The benchmark shows differences between graph database architectures.
+## Analysis
 
-FalkorDB and Neo4j showed lower traversal latency during repeated workloads.
+The benchmark highlights performance differences between graph database implementations under free-tier cloud deployments.
 
-Memgraph provided very fast simple queries but had slower loading throughput.
+- FalkorDB and Neo4j demonstrated consistent traversal performance.
+- Memgraph showed very low latency for simple lookup queries but slower data loading throughput.
+- CognoDB achieved data loading performance comparable to Neo4j under the tested environment.
 
-CognoDB demonstrated comparable ingestion performance with Neo4j under the tested free-tier environment.
-
-Performance differences may be caused by:
+Observed performance differences may be influenced by:
 
 - Query engine implementation
 - Storage architecture
 - Cloud networking
-- Free-tier limitations
-- Resource throttling
+- Free-tier resource limitations
+- Background resource throttling
 
 
 
-# Reproduce
+## Reproduce
 
 Install dependencies:
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
-Create environment variables:
+Create a `.env` file by copying `.env.example` and filling in your database credentials.
 
-```
-cp .env.example .env
-```
+Run a benchmark:
 
-Run benchmark:
-
-Example:
-
-```
+```bash
 python benchmark/neo4j_benchmark.py
 ```
 
 ---
 
-# Security
+## Security
 
-Credentials are stored only in environment variables.
-
-No passwords or connection strings are committed.
+- Credentials are stored using environment variables.
+- No passwords, API keys, or connection strings are committed to the repository.
 
 ## Future Work
 
-- Extend the benchmark to additional graph databases.
+- Benchmark additional graph databases.
 - Evaluate larger datasets.
-- Benchmark across different cloud instance sizes.
-- Include memory and CPU utilization comparisons.
+- Compare different cloud instance sizes.
+- Include CPU and memory utilization metrics.
