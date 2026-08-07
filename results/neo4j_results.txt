@@ -1,0 +1,29 @@
+Neo4j Aura Benchmark Results
+============================
+
+Database: Neo4j AuraDB Free
+
+Dataset
+-------
+Nodes: 7115
+Relationships: 103689
+
+Benchmark Results
+-----------------
+Count Users Query        : 830.22 ms
+Count Relationships Query: 80.25 ms
+Find User Query          : 78.21 ms
+Neighbors Query          : 81.91 ms
+
+Data Loading
+------------
+Relationships Loaded : 103689
+Total Load Time      : 400.86 seconds
+Load Throughput      : 258.67 relationships/second
+Mixed Workload Benchmark
+------------------------
+
+Concurrency     : 10
+Total Queries   : 1000
+Elapsed Time    : 10.37 sec
+Throughput      : 96.44 queries/sec

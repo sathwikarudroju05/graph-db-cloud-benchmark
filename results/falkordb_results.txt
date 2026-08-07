@@ -1,0 +1,70 @@
+FalkorDB Benchmark Results
+==========================
+
+Query Benchmark
+---------------
+
+Count Users
+Iterations : 100
+Median (p50): 61.26 ms
+p95        : 71.49 ms
+Min        : 49.48 ms
+Max        : 94.93 ms
+
+Count Relationships
+Iterations : 100
+Median (p50): 60.66 ms
+p95        : 71.75 ms
+Min        : 57.10 ms
+Max        : 83.57 ms
+
+Point Lookup
+Iterations : 100
+Median (p50): 69.91 ms
+p95        : 77.03 ms
+Min        : 61.74 ms
+Max        : 113.91 ms
+
+1-Hop Traversal
+Iterations : 100
+Median (p50): 63.99 ms
+p95        : 79.42 ms
+Min        : 58.27 ms
+Max        : 80.74 ms
+
+2-Hop Traversal
+Iterations : 100
+Median (p50): 60.80 ms
+p95        : 75.27 ms
+Min        : 57.52 ms
+Max        : 121.68 ms
+
+3-Hop Traversal
+Iterations : 100
+Median (p50): 60.60 ms
+p95        : 72.27 ms
+Min        : 56.49 ms
+Max        : 82.80 ms
+
+Indexed Lookup
+Iterations : 100
+Median (p50): 70.03 ms
+p95        : 78.46 ms
+Min        : 61.73 ms
+Max        : 124.41 ms
+
+Aggregation
+Iterations : 100
+Median (p50): 70.04 ms
+p95        : 78.86 ms
+Min        : 59.62 ms
+Max        : 101.81 ms
+
+
+Mixed Workload Benchmark
+------------------------
+
+Concurrency     : 10
+Total Queries   : 1000
+Elapsed Time    : 9.74 sec
+Throughput      : 102.67 queries/sec

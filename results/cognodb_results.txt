@@ -1,0 +1,22 @@
+CognoDB Benchmark Results
+=========================
+
+Database: CognoDB Cloud (Free Tier)
+
+Dataset
+-------
+Nodes: 7115
+Relationships: 103689
+
+Benchmark Results
+-----------------
+Count Users Query        : 1510.41 ms
+Count Relationships Query: 290.31 ms
+Find User Query          : 306.16 ms
+Neighbors Query          : 307.27 ms
+
+Data Loading
+------------
+Relationships Loaded : 103689
+Total Load Time      : 766.76 seconds
+Load Throughput      : 135.23 relationships/second

@@ -1,0 +1,22 @@
+Memgraph Cloud Benchmark Results
+================================
+
+Database: Memgraph Cloud (Free Tier)
+
+Dataset
+-------
+Nodes: 7115
+Relationships: 103689
+
+Benchmark Results
+-----------------
+Count Users Query        : 2 ms
+Count Relationships Query: 50 ms
+Find User Query          : 3 ms
+Neighbors Query          : 2 ms
+
+Data Loading
+------------
+Relationships Loaded : 103689
+Total Load Time      : 1718.30 seconds
+Load Throughput      : 60.34 relationships/second
